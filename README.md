@@ -1,83 +1,72 @@
-Lumi | Assistente Financeiro com MCP
+# Lumi | Assistente Financeiro com MCP
 
-Sobre o projeto
+## Sobre o projeto
 
-A Lumi é uma assistente financeira desenvolvida para responder perguntas em português sobre receitas, despesas, contas e movimentações financeiras.
+A Lumi é uma assistente financeira desenvolvida para responder, em português, perguntas sobre receitas, despesas e movimentações financeiras registradas pelo usuário.
 
 O projeto foi desenvolvido como parte de um desafio prático da DIO, com foco em integração de ferramentas e Model Context Protocol (MCP).
 
-Funcionalidades
+## Funcionalidades implementadas
 
-Consulta de receitas e despesas.
+- Consulta de receitas e despesas registradas.
+- Resumo financeiro mensal.
+- Movimentações por categoria.
+- Comparação entre períodos, quando há dados disponíveis.
+- Diagnóstico financeiro com pontos positivos, pontos de atenção e oportunidades.
+- Conversação em linguagem natural.
 
-Resumo financeiro mensal.
+## Arquitetura atual
 
-Movimentações por categoria.
+- Interface: Lovable.
+- Backend e banco de dados: Supabase / Lovable Cloud.
+- Autenticação: sessão do usuário e políticas de segurança por linha (RLS).
+- Assistente: Lumi.
 
-Comparação entre períodos.
+Os lançamentos apresentados atualmente são registros manuais em reais (BRL). O resultado líquido dos lançamentos não representa saldo bancário.
 
-Diagnóstico financeiro.
+## Integrações e estudo de MCP
 
-Conversação em linguagem natural.
+### Plaid Sandbox
 
-Arquitetura
+A integração com a Plaid Sandbox está planejada, mas ainda não foi implementada nem validada nesta versão.
 
-Interface: Lovable.
+### Pluggy MCP
 
-Backend: integração com serviços financeiros.
-
-Banco de dados: Supabase/Lovable Cloud.
-
-Autenticação: sessão do usuário e políticas RLS.
-
-Assistente: Lumi.
-
-Integrações estudadas
-
-Plaid Sandbox
-
-Integração planejada para consultar dados bancários fictícios de teste, incluindo contas, saldos e transações.
-
-Pluggy MCP
-
-Servidor MCP utilizado para consultar a documentação oficial da API Pluggy.
+O servidor MCP da Pluggy foi utilizado no ambiente de desenvolvimento para consultar a documentação oficial da API.
 
 Endpoint: https://mcp.pluggy.ai/mcp
 
-Segurança
+A consulta à documentação via MCP não significa que contas bancárias estejam conectadas à Lumi.
 
-Credenciais devem permanecer no backend.
+## Evidências do projeto
 
-Dados financeiros devem respeitar o isolamento por usuário.
+### Tela principal
 
-Dados de demonstração devem permanecer separados dos dados pessoais.
+![Tela principal da Lumi](PaginaInicial.jpeg)
 
-Segredos não devem ser versionados no GitHub.
+### Conversas e diagnóstico financeiro
 
-Estado atual
+![Evidência de conversa 1](Conv1.jpeg)
+
+![Evidência de conversa 2](Conv2.jpeg)
+
+## Segurança e transparência
+
+- Credenciais e segredos não devem ser incluídos no repositório.
+- Dados financeiros devem respeitar o isolamento por usuário.
+- Dados de demonstração devem permanecer separados dos dados pessoais.
+- A versão atual não possui conexão com bancos, Plaid ou Pluggy.
+- O diagnóstico considera apenas os lançamentos registrados e não comprova saldo bancário ou dinheiro disponível.
+
+## Estado atual e próximas etapas
 
 A Lumi possui funcionalidades financeiras implementadas e testadas em ambiente de Preview.
 
-A integração com a Plaid Sandbox ainda está pendente de implementação e validação.
+Para concluir o desafio, ainda é necessário implementar e validar a integração com a Plaid Sandbox, testar a consulta de contas, saldos e transações e publicar a aplicação.
 
-Próximas etapas
+## Referências
 
-Configurar as credenciais da Plaid Sandbox.
-
-Implementar a consulta de contas, saldos e transações.
-
-Integrar os dados ao chat Lumi.
-
-Validar as respostas.
-
-Publicar a aplicação e concluir as evidências do desafio.
-
-Referências
-
-https://plaid.com/docs/
-
-https://docs.pluggy.ai/
-
-https://modelcontextprotocol.io/
-
-https://lovable.dev/
+- https://plaid.com/docs/
+- https://docs.pluggy.ai/
+- https://modelcontextprotocol.io/
+- https://lovable.dev/
